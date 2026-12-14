@@ -463,6 +463,46 @@ def calculate_match_score(lost, found):
         pass
 
     return min(score, 100)
+def generate_matches(found_id):
+
+    with get_db() as db:
+
+        # Get the newly added found item
+        found = db.execute(
+            "SELECT * FROM found_reports WHERE id = ?",
+            (found_id,)
+        ).fetchone()
+
+        if not found:
+            return
+
+        # Get all student lost reports
+        lost_reports = db.execute(
+            "SELECT * FROM lost_reports WHERE status = 'Submitted'"
+        ).fetchall()
+
+        for lost in lost_reports:
+
+            # Calculate matching score
+            score = calculate_match_score(lost, found)
+
+            # Save possible matches scoring 60 or above
+            if score >= 60:
+
+                db.execute("""
+                    INSERT INTO matches
+                    (lost_report_id, found_report_id, match_score)
+                    VALUES (?, ?, ?)
+                    ON CONFLICT(lost_report_id, found_report_id)
+                    DO UPDATE SET match_score = excluded.match_score
+                    WHERE matches.status = 'Pending review'
+                """, (
+                    lost["id"],
+                    found["id"],
+                    score
+                ))
+
+        db.commit()
 init_db()
 init_notification_tables()
 # Add photo_path column to existing database if needed
@@ -481,5 +521,4 @@ with get_db() as db:
         db.commit()
 
 if __name__ == "__main__":
-    print("Running the backend")
     app.run(debug=True)
