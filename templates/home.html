@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Findora | Every Lost Item Has a Way Home{% endblock %}
+{% block content %}
+<section class="hero p-4 p-lg-5 mb-5">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-7">
+      <span class="eyebrow">PRIVATE · VERIFIED · PEOPLE-FIRST</span>
+      <h1 class="display-4 fw-bold mt-3">Lost something?<br><span class="gradient-text">Found it.<br>Recovered it.</span></h1>
+      <p class="lead mt-3" style="color: #F5F5DC;">The smart campus platform for tracking lost and found items. AI-powered matching, secure verification, and timely alerts.</p>
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        {% if session.get('user_id') and session.get('role') == 'user' %}
+          <a class="btn btn-primary btn-lg" href="{{ url_for('report_lost') }}">Report a lost item</a>
+          <a class="btn btn-outline-light btn-lg" href="{{ url_for('dashboard') }}">My dashboard</a>
+        {% elif not session.get('user_id') %}
+          <a class="btn btn-primary btn-lg" href="{{ url_for('register') }}">Get started</a>
+          <a class="btn btn-outline-light btn-lg" href="{{ url_for('login') }}">Log in</a>
+        {% else %}
+          <a class="btn btn-primary btn-lg" href="{{ url_for('admin_dashboard') }}">Open admin panel</a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="privacy-card">
+        <div class="privacy-icon">⌕</div>
+        <h4>Private by design</h4>
+        <p class="mb-0">Found-item details stay inside the administrator panel. Owners must prove their claim before a handover.</p>
+        <div class="privacy-line"></div>
+        <div class="d-flex justify-content-between small"><span>Public access</span><strong class="text-success">Protected</strong></div>
+        <div class="d-flex justify-content-between small mt-2"><span>Ownership checks</span><strong>Admin verified</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="row g-3 mb-5">
+  <div class="col-md-4"><div class="feature-card h-100"><div class="feature-icon">01</div><h5>Report privately</h5><p>Describe the item and its unique features. Your report is visible only to you and authorized staff.</p></div></div>
+  <div class="col-md-4"><div class="feature-card h-100"><div class="feature-icon">02</div><h5>Admin checks matches</h5><p>Our team reviews possible matches against confidential found-item records.</p></div></div>
+  <div class="col-md-4"><div class="feature-card h-100"><div class="feature-icon">03</div><h5>Prove ownership</h5><p>Provide additional evidence. The team verifies the claim before arranging a safe return.</p></div></div>
+</section>
+<div class="text-center py-3"><h3 class="fw-bold">A safer way to reunite people with their belongings.</h3><p class="text-secondary">Findora never displays a public catalogue of found items.</p></div>
+{% endblock %}

@@ -1,0 +1,326 @@
+
+{% extends "base.html" %}
+{% block title %}Report Lost Item | Findora{% endblock %}
+
+{% block content %}
+
+<style>
+.lost-page {
+    background: linear-gradient(135deg, #f5f0ff, #fbfaff);
+    padding: 45px 20px;
+    min-height: 85vh;
+}
+
+.lost-container {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 30px;
+    align-items: center;
+}
+
+/* LEFT ILLUSTRATION */
+
+.lost-visual {
+    background: linear-gradient(145deg, #e7dcff, #f6efff);
+    border-radius: 28px;
+    padding: 30px;
+    text-align: center;
+    position: sticky;
+    top: 30px;
+}
+
+.lost-visual img {
+    width: 100%;
+    height: 310px;
+    object-fit: contain;
+    border-radius: 20px;
+}
+
+.lost-visual h2 {
+    color: #51358e;
+    font-weight: 800;
+    margin-top: 20px;
+}
+
+.lost-visual p {
+    color: #75658f;
+    line-height: 1.7;
+}
+
+/* RIGHT FORM */
+
+.lost-form-card {
+    background: white;
+    padding: 35px;
+    border-radius: 25px;
+    box-shadow: 0 12px 40px rgba(79, 48, 130, 0.09);
+}
+
+.lost-eyebrow {
+    color: #8057c9;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.lost-form-card h2 {
+    color: #35245e;
+    font-weight: 800;
+    margin-top: 12px;
+}
+
+.lost-description {
+    color: #81788f;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.lost-form-card .form-label {
+    color: #403458;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.lost-form-card .form-control,
+.lost-form-card .form-select {
+    border: 1px solid #e6def2;
+    border-radius: 11px;
+    padding: 12px;
+    background-color: #fdfcff;
+}
+
+.lost-form-card .form-control:focus,
+.lost-form-card .form-select:focus {
+    border-color: #9b79dc;
+    box-shadow: 0 0 0 3px rgba(155, 121, 220, 0.12);
+}
+
+.lost-submit {
+    background: linear-gradient(135deg, #8055c9, #603ca5);
+    color: white;
+    border: none;
+    border-radius: 11px;
+    padding: 13px 23px;
+    font-weight: 700;
+}
+
+.lost-submit:hover {
+    background: #50318d;
+    color: white;
+}
+
+.lost-cancel {
+    border-radius: 11px;
+    padding: 13px 22px;
+}
+
+.lost-privacy {
+    background: #f3efff;
+    color: #66518e;
+    border: 1px solid #e7dcff;
+    border-radius: 12px;
+    padding: 14px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 900px) {
+    .lost-container {
+        grid-template-columns: 1fr;
+    }
+
+    .lost-visual {
+    overflow: hidden;
+}
+
+    .lost-visual .detective-cat {
+    display: block;
+    width: 180px !important;
+    height: 180px !important;
+    max-width: 100%;
+    object-fit: contain;
+    margin: 0 auto;
+    border: none;
+}
+}
+
+@media(max-width: 576px) {
+    .lost-page {
+        padding: 20px 12px;
+    }
+
+    .lost-form-card {
+        padding: 23px 18px;
+    }
+}
+</style>
+
+<div class="lost-page">
+
+<div class="lost-container">
+
+    <!-- LEFT SIDE ILLUSTRATION -->
+
+    <div class="lost-visual">
+
+        <img
+            src="{{ url_for('static', filename='css/funny-detective-cat.png') }}"
+            alt="FINDORA detective cat"
+            class="detective-cat">
+
+        <h2>Lost Something? 🎒</h2>
+
+        <p>
+            Don't worry! Every missing belonging
+            deserves a second chance to find its owner.
+            Share the details and let FINDORA help
+            you discover a possible match.
+        </p>
+
+        <p>
+            <strong>Every Lost Item Has a Way Home.</strong>
+        </p>
+
+    </div>
+
+    <!-- RIGHT SIDE FORM -->
+
+    <div class="lost-form-card">
+
+        <span class="lost-eyebrow">
+            PRIVATE LOST-ITEM REPORT
+        </span>
+
+        <h2>Tell Us What You Lost</h2>
+
+        <p class="lost-description">
+            Provide accurate details about your missing item.
+            Unique identifying features will help verify ownership.
+        </p>
+
+        <form method="post" enctype="multipart/form-data" class="row g-3">
+
+            <div class="col-md-6">
+                <label class="form-label">Item Name *</label>
+                <input class="form-control"
+                       name="item_name"
+                       placeholder="e.g. Wallet"
+                       required>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Category *</label>
+                <select class="form-select" name="category" required>
+                    <option value="">Choose category</option>
+                    <option>Electronics</option>
+                    <option>Wallet / purse</option>
+                    <option>Keys</option>
+                    <option>Documents / ID</option>
+                    <option>Jewellery</option>
+                    <option>Bag</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Colour *</label>
+                <input class="form-control"
+                       name="color"
+                       placeholder="e.g. Black"
+                       required>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Brand (if known)</label>
+                <input class="form-control"
+                       name="brand"
+                       placeholder="Enter brand">
+            </div>
+
+            <div class="col-md-6">
+    <label class="form-label">Where Did You Lose It? *</label>
+
+    <input
+        class="form-control"
+        name="lost_location"
+        list="collegeLocations"
+        placeholder="e.g. College library"
+        required>
+
+    <datalist id="collegeLocations">
+        <option value="College Library">
+        <option value="Classroom">
+        <option value="Canteen">
+        <option value="Parking Area">
+        <option value="Computer Lab">
+        <option value="Auditorium">
+        <option value="College Ground">
+        <option value="Other">
+    </datalist>
+</div>
+
+            <div class="col-md-6">
+                <label class="form-label">Approximate Date</label>
+                <input class="form-control"
+                       type="date"
+                       name="lost_date">
+            </div>
+
+            <div class="col-12">
+                <label class="form-label">
+                    Unique Identifying Features *
+                </label>
+
+                <textarea class="form-control"
+                          rows="4"
+                          name="unique_features"
+                          placeholder="Describe scratches, stickers, marks or hidden identifying details..."
+                          required></textarea>
+            </div>
+<div class="col-12">
+    <label class="form-label">Upload Lost Item Photo 📸</label>
+
+    <div class="photo-upload-box">
+        <input
+            type="file"
+            class="form-control"
+            name="item_photo"
+            accept="image/png,image/jpeg,image/webp">
+
+        <small class="text-secondary">
+            Upload a clear picture of your missing item.
+            JPG, PNG or WEBP. Maximum 5 MB.
+        </small>
+    </div>
+</div>
+            <div class="col-12">
+                <div class="lost-privacy small">
+                    🔒 <strong>Privacy Tip:</strong>
+                    Never share bank PINs, passwords,
+                    full card numbers or other confidential details.
+                </div>
+            </div>
+
+            <div class="col-12 d-flex flex-wrap gap-2">
+
+                <button type="submit" class="btn lost-submit">
+                    Submit Private Report →
+                </button>
+
+                <a class="btn btn-outline-secondary lost-cancel"
+                   href="{{ url_for('dashboard') }}">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+</div>
+
+{% endblock %}

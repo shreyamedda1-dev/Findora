@@ -1,0 +1,213 @@
+
+{% extends "base.html" %}
+{% block title %}Login | Findora{% endblock %}
+
+{% block content %}
+
+<style>
+.login-page {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 15px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 1100px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: white;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(40, 35, 100, 0.13);
+}
+
+.login-visual {
+    background: linear-gradient(145deg, #e9e3ff, #f8f5ff);
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+
+.login-visual img {
+    width: 100%;
+    max-height: 370px;
+    object-fit: cover;
+    border-radius: 22px;
+}
+
+.login-visual h2 {
+    color: #40318e;
+    font-weight: 800;
+    margin-top: 25px;
+}
+
+.login-visual p {
+    color: #625a85;
+    font-size: 16px;
+}
+
+.login-form-area {
+    padding: 55px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-form-area h2 {
+    color: #1c2140;
+    font-size: 34px;
+    font-weight: 800;
+}
+
+.login-form-area .subtitle {
+    color: #77778b;
+    margin-bottom: 25px;
+}
+
+.login-form-area label {
+    color: #292747;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.login-form-area .form-control {
+    padding: 13px;
+    border: 1px solid #dcd7f3;
+    border-radius: 12px;
+}
+
+.login-form-area .form-control:focus {
+    border-color: #7560db;
+    box-shadow: 0 0 0 3px rgba(117, 96, 219, 0.12);
+}
+
+.login-button {
+    background: linear-gradient(90deg, #6950d6, #8668e8);
+    border: none;
+    color: white;
+    padding: 13px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    width: 100%;
+    margin-top: 12px;
+}
+
+.login-button:hover {
+    background: #5140b5;
+}
+
+.login-note {
+    color: #77778b;
+    text-align: center;
+    font-size: 13px;
+    margin-top: 22px;
+}
+
+@media (max-width: 768px) {
+    .login-container {
+        grid-template-columns: 1fr;
+    }
+
+    .login-visual {
+        padding: 25px;
+    }
+
+    .login-visual img {
+        max-height: 220px;
+    }
+
+    .login-form-area {
+        padding: 35px 25px;
+    }
+
+    .login-form-area h2 {
+        font-size: 28px;
+    }
+}
+</style>
+
+<div class="login-page">
+    <div class="login-container">
+
+        <!-- LEFT SIDE IMAGE -->
+        <div class="login-visual">
+
+            <img
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900"
+                alt="Students studying together">
+
+            <h2>Welcome to Findora! ✨</h2>
+
+            <p>
+                Stay connected. Keep your belongings safe.
+                Let's bring lost items back home!
+            </p>
+
+            <p><strong>Every Lost Item Has a Way Home.</strong></p>
+
+        </div>
+
+        <!-- RIGHT SIDE LOGIN FORM -->
+        <div class="login-form-area">
+
+            <span style="color:#7560db; font-weight:800; letter-spacing:2px;">
+                WELCOME BACK
+            </span>
+
+            <h2 class="mt-2">Log in to Findora</h2>
+
+            <p class="subtitle">
+                Login to your account and continue your journey.
+            </p>
+
+            <form method="post">
+
+                <div class="mb-3">
+                    <label>Email address <span style="color:red;">*</span></label>
+                    <input
+                        class="form-control"
+                        type="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required>
+                </div>
+
+                <div class="mb-3">
+                    <label>Password <span style="color:red;">*</span></label>
+                    <input
+                        class="form-control"
+                        type="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required>
+                </div>
+
+                <button type="submit" class="login-button">
+                    Login →
+                </button>
+
+            </form>
+
+            <p class="text-center mt-4">
+                New to Findora?
+                <a href="{{ url_for('register') }}"
+                   style="color:#7055d5; font-weight:700;">
+                    Create an account
+                </a>
+            </p>
+
+            <div class="login-note">
+                🔒 Your account and reports are kept private.
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

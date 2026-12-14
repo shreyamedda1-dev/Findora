@@ -1,0 +1,602 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Dashboard | FINDORA{% endblock %}
+
+{% block content %}
+
+<style>
+.dashboard-page {
+    display: flex;
+    gap: 22px;
+    min-height: 750px;
+    margin: 10px 0 30px;
+}
+
+.dashboard-sidebar {
+    width: 235px;
+    flex-shrink: 0;
+    background: linear-gradient(180deg, #49358f, #302263);
+    border-radius: 20px;
+    padding: 25px 15px;
+    color: white;
+}
+
+.dashboard-brand {
+    font-size: 25px;
+    font-weight: 800;
+    padding: 5px 12px 28px;
+}
+
+.dashboard-sidebar a {
+    display: block;
+    color: #eee8ff;
+    text-decoration: none;
+    padding: 12px 14px;
+    border-radius: 11px;
+    margin-bottom: 7px;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.dashboard-sidebar a:hover,
+.dashboard-sidebar a.active {
+    background: rgba(255,255,255,.19);
+    color: white;
+}
+
+.dashboard-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.dashboard-top {
+    background: white;
+    border-radius: 18px;
+    padding: 20px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 20px rgba(70,40,120,.06);
+}
+
+.dashboard-top h2 {
+    color: #39266e;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.dashboard-stat {
+    background: white;
+    border-radius: 18px;
+    padding: 22px;
+    height: 100%;
+    box-shadow: 0 4px 20px rgba(70,40,120,.06);
+    border: 1px solid #eee8fa;
+}
+
+.stat-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.stat-number {
+    font-size: 32px;
+    font-weight: 800;
+    color: #39266e;
+}
+
+.stat-label {
+    color: #817797;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.dashboard-section {
+    background: white;
+    padding: 23px;
+    border-radius: 18px;
+    margin-top: 22px;
+    box-shadow: 0 4px 20px rgba(70,40,120,.05);
+}
+
+.dashboard-section h4 {
+    color: #39266e;
+    font-weight: 800;
+}
+
+.quick-action {
+    display: block;
+    text-decoration: none;
+    padding: 17px;
+    border-radius: 13px;
+    color: white;
+    text-align: center;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.quick-action:hover {
+    transform: translateY(-3px);
+    color: white;
+    opacity: .9;
+}
+
+.action-lost {
+    background: linear-gradient(120deg, #7752c9, #5835a4);
+}
+
+.action-found {
+    background: linear-gradient(120deg, #269b70, #16835c);
+}
+
+.report-card {
+    border: 1px solid #eee7fa;
+    border-radius: 15px;
+    padding: 17px;
+    height: 100%;
+    background: #fff;
+}
+
+.report-photo {
+    width: 100%;
+    height: 150px;
+    object-fit: contain;
+    background: #f6f2ff;
+    border-radius: 12px;
+    margin: 12px 0;
+}
+
+.activity-item {
+    padding: 13px 0;
+    border-bottom: 1px solid #eeeaf5;
+    font-size: 14px;
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.status-badge {
+    background: #f0eaff;
+    color: #6745a9;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.empty-dashboard {
+    background: #f8f5ff;
+    border-radius: 13px;
+    padding: 25px;
+    text-align: center;
+    color: #817797;
+}
+
+@media(max-width: 850px) {
+    .dashboard-page {
+        flex-direction: column;
+    }
+
+    .dashboard-sidebar {
+        width: 100%;
+    }
+
+    .dashboard-sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .dashboard-sidebar a {
+        margin: 0;
+    }
+}
+
+@media(max-width: 576px) {
+    .dashboard-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dashboard-stat {
+        padding: 15px;
+    }
+
+    .dashboard-section {
+        padding: 15px;
+    }
+}
+</style>
+
+<div class="dashboard-page">
+
+    <!-- SIDEBAR -->
+    <aside class="dashboard-sidebar">
+
+        <div class="dashboard-brand">
+            🔍 FINDORA
+        </div>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}" class="active">
+                🏠 Dashboard
+            </a>
+
+            <a href="{{ url_for('report_lost') }}">
+                📦 Report Lost Item
+            </a>
+
+            <a href="#found-items">
+                🎒 Found Items
+            </a>
+
+            <a href="#my-reports">
+                📋 My Reports
+            </a>
+
+            <a href="#smart-matches">
+                🤝 Smart Matches
+            </a>
+
+            <a href="#my-claims">
+                📝 My Claims
+            </a>
+
+            <a href="#recent-activity">
+                🔔 Recent Activity
+            </a>
+
+            <a href="{{ url_for('home') }}">
+                🌐 Home Page
+            </a>
+
+            <a href="{{ url_for('logout') }}">
+                🚪 Logout
+            </a>
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN DASHBOARD -->
+    <main class="dashboard-main">
+
+        <!-- TOP HEADER -->
+        <div class="dashboard-top">
+
+            <div>
+                <span class="eyebrow">STUDENT DASHBOARD</span>
+
+                <h2 class="mt-2">
+                    Welcome, {{ session.get('name') }}! 💜
+                </h2>
+
+                <p class="text-secondary mb-0">
+                    Manage your lost items and track your reports.
+                </p>
+            </div>
+
+            <a href="{{ url_for('report_lost') }}"
+               class="btn btn-primary">
+                + Report Lost Item
+            </a>
+
+        </div>
+
+
+        <!-- STATISTICS -->
+        <div class="row g-3">
+
+            <div class="col-6 col-lg-3">
+                <div class="dashboard-stat">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-number">{{ lost_count }}</div>
+                    <div class="stat-label">Lost Reports</div>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="dashboard-stat">
+                    <div class="stat-icon">🎒</div>
+                    <div class="stat-number">{{ found_count }}</div>
+                    <div class="stat-label">Found Items</div>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="dashboard-stat">
+                    <div class="stat-icon">🤝</div>
+                    <div class="stat-number">—</div>
+                    <div class="stat-label">Smart Matches</div>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="dashboard-stat">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-number">{{ claim_count }}</div>
+                    <div class="stat-label">My Claims</div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- QUICK ACTIONS AND RECENT ACTIVITY -->
+        <div class="row g-3">
+
+            <div class="col-lg-6">
+
+                <section class="dashboard-section h-100">
+
+                    <h4>⚡ Quick Actions</h4>
+
+                    <p class="text-secondary small">
+                        What would you like to do today?
+                    </p>
+
+                    <div class="d-grid gap-3 mt-4">
+
+                        <a href="{{ url_for('report_lost') }}"
+                           class="quick-action action-lost">
+                            📦 Report a Lost Item
+                        </a>
+
+                        <a href="#found-items"
+                           class="quick-action action-found">
+                            🎒 View Found Items
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <div class="col-lg-6">
+
+                <section class="dashboard-section h-100"
+                         id="recent-activity">
+
+                    <h4>🔔 Recent Activity</h4>
+
+                    {% if recent_reports %}
+
+                        {% for r in recent_reports[:5] %}
+
+                            <div class="activity-item">
+                                <strong>📦 {{ r.item_name }}</strong>
+
+                                <div class="text-secondary small">
+                                    Lost item reported at
+                                    {{ r.lost_location }}
+                                </div>
+
+                                <span class="status-badge">
+                                    {{ r.status }}
+                                </span>
+                            </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <div class="empty-dashboard mt-3">
+                            No recent activity yet.
+                            Start by reporting a lost item!
+                        </div>
+
+                    {% endif %}
+
+                </section>
+
+            </div>
+
+        </div>
+
+
+        <!-- MY LOST REPORTS -->
+        <section class="dashboard-section" id="my-reports">
+
+            <div class="d-flex justify-content-between
+                        align-items-center flex-wrap gap-2 mb-3">
+
+                <h4 class="mb-0">📦 My Lost-Item Reports</h4>
+
+                <a href="{{ url_for('report_lost') }}"
+                   class="btn btn-sm btn-outline-primary">
+                    + Add New Report
+                </a>
+
+            </div>
+
+            {% if reports %}
+
+                <div class="row g-3">
+
+                    {% for r in reports %}
+
+                        <div class="col-md-6">
+
+                            <div class="report-card">
+
+                                <div class="d-flex justify-content-between
+                                            align-items-center">
+
+                                    <span class="status-badge">
+                                        {{ r.category }}
+                                    </span>
+
+                                    <span class="badge text-bg-secondary">
+                                        {{ r.status }}
+                                    </span>
+
+                                </div>
+
+                                {% if r['photo_path'] %}
+
+                                    <img
+                                        src="{{ url_for('static', filename=r['photo_path']) }}"
+                                        class="report-photo"
+                                        alt="{{ r.item_name }}">
+
+                                {% endif %}
+
+                                <h5 class="fw-bold mt-2">
+                                    {{ r.item_name }}
+                                </h5>
+
+                                <p class="text-secondary small mb-2">
+                                    🎨 {{ r.color }}
+                                    <br>
+                                    📍 {{ r.lost_location }}
+                                </p>
+
+                                <p class="small">
+                                    {{ r.unique_features }}
+                                </p>
+
+                                <a class="btn btn-sm btn-outline-primary"
+                                   href="{{ url_for('submit_claim', report_id=r.id) }}">
+                                    Submit Ownership Proof
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-dashboard">
+                    <div style="font-size:40px;">🔍</div>
+
+                    <h5 class="mt-2">No Lost Items Yet</h5>
+
+                    <p>
+                        Report your missing belonging to get started.
+                    </p>
+
+                    <a href="{{ url_for('report_lost') }}"
+                       class="btn btn-primary">
+                        Report Lost Item
+                    </a>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- FOUND ITEMS SECTION -->
+        <section class="dashboard-section" id="found-items">
+
+            <h4>🎒 Found Items</h4>
+
+            <p class="text-secondary small">
+                Found items are managed by the FINDORA verification team.
+                Check the latest updates when browsing becomes available.
+            </p>
+
+        </section>
+
+
+        <!-- SMART MATCHES -->
+        <section class="dashboard-section" id="smart-matches">
+
+            <h4>🤝 Smart Matches</h4>
+
+            <div class="empty-dashboard mt-3">
+                <div style="font-size:35px;">🔎</div>
+
+                <h5 class="mt-2">Matching Centre</h5>
+
+                <p class="mb-0">
+                    Possible lost-and-found matches will appear here
+                    when the matching module is connected.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- MY CLAIMS -->
+        <section class="dashboard-section" id="my-claims">
+
+            <h4>📝 My Ownership Claims</h4>
+
+            {% if claims %}
+
+                <div class="table-responsive mt-3">
+
+                    <table class="table align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Claim ID</th>
+                                <th>Proof Submitted</th>
+                                <th>Status</th>
+                                <th>Admin Note</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for c in claims %}
+
+                                <tr>
+                                    <td>#{{ c.id }}</td>
+
+                                    <td>
+                                        {{ c.proof_description }}
+                                    </td>
+
+                                    <td>
+                                        <span class="status-badge">
+                                            {{ c.status }}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        {{ c.admin_notes or '—' }}
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-dashboard mt-3">
+                    No ownership claims submitted yet.
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <div class="text-center text-secondary small mt-4 mb-3">
+            FINDORA © 2026 · Every Lost Item Has a Way Home 💜
+        </div>
+
+    </main>
+
+</div>
+
+{% endblock %}

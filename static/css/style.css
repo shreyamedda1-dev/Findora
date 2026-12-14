@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+:root{--ink:#17213b;--muted:#68738c;--violet:#7564e8;--line:#e8eaf2}
+*{box-sizing:border-box}body{font-family:'DM Sans',sans-serif;background:#f7f8fc;color:var(--ink);min-height:100vh}
+h1,h2,h3,h4,h5,.navbar-brand{font-family:'Manrope',sans-serif}
+.nav-glass{background:#151b35;box-shadow:0 5px 24px #141b3517}.navbar-brand{letter-spacing:2px}.brand-mark{color:#a99cff;font-size:1.4rem;margin-right:5px}
+.hero{background:radial-gradient(circle at 85% 15%,#6254bb 0,transparent 35%),linear-gradient(120deg,#171e3b,#272d58);border-radius:28px;color:white;overflow:hidden;box-shadow:0 18px 45px #20264a22}
+.eyebrow{font-size:.72rem;letter-spacing:2px;font-weight:700;color:#796be2}.hero .eyebrow{color:#c7c0ff}
+.gradient-text{background:linear-gradient(90deg,#c6bdff,#8edcf1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn-primary{background:#7161df;border-color:#7161df}.btn-primary:hover{background:#5e50c8;border-color:#5e50c8}
+.privacy-card{background:#ffffff12;border:1px solid #ffffff30;border-radius:22px;padding:28px;backdrop-filter:blur(10px);max-width:360px;margin:auto}.privacy-icon{font-size:3rem;color:#c7c0ff}.privacy-line{height:1px;background:#ffffff30;margin:22px 0}
+.feature-card,.form-shell,.stat-card,.empty-state{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 8px 24px #1d28500a}
+.feature-icon{width:42px;height:42px;border-radius:13px;background:#efedff;color:#6555d1;display:grid;place-items:center;font-weight:800;margin-bottom:18px}
+.feature-card p{color:var(--muted);margin-bottom:0}.form-shell{max-width:480px;margin-top:28px;margin-bottom:40px}.wide-shell{max-width:850px}
+.form-control,.form-select{border-color:#e0e3ed;border-radius:10px;padding:11px 13px}.form-control:focus,.form-select:focus{border-color:#9388ec;box-shadow:0 0 0 .2rem #7868e51a}
+.stat-card span{display:block;color:var(--muted);font-size:.9rem}.stat-card strong{font:800 2rem Manrope;color:#6355d1}
+.empty-state{color:var(--muted);text-align:center;padding:30px}
+.table{--bs-table-bg:transparent}.table thead th{color:#727c92;font-size:.78rem;text-transform:uppercase;letter-spacing:.7px;border-bottom-color:#e6e8f0}
+a{color:#6355d1}footer{border-top:1px solid var(--line);margin-top:45px}
+@media(max-width:767px){.hero{border-radius:20px}.hero h1{font-size:2.55rem}.feature-card,.form-shell{padding:19px}}
+
+/* Make FINDORA navbar compact */
+.navbar {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+    min-height: 0;
+}
+
+.navbar-brand {
+    margin-bottom: 0;
+    line-height: 1.1;
+}
+
+.doodle-tagline {
+    font-size: 10px !important;
+    line-height: 1.2;
+}
+.photo-upload-box {
+    background: #f8f5ff;
+    border: 2px dashed #b69add;
+    border-radius: 14px;
+    padding: 18px;
+}
+
+.photo-upload-box input {
+    background: white;
+    margin-bottom: 10px;
+}
+
+

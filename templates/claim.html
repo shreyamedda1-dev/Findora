@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Ownership proof | Findora{% endblock %}
+{% block content %}
+<div class="form-shell wide-shell mx-auto">
+  <span class="eyebrow">OWNERSHIP AUTHENTICATION</span><h2 class="fw-bold mt-2">Provide proof that it belongs to you</h2>
+  <div class="alert alert-info">You are submitting proof for your report: <strong>{{ report.item_name }}</strong>. This form does not reveal any found-item details.</div>
+  <form method="post">
+    <label class="form-label">Additional ownership details *</label>
+    <textarea class="form-control mb-3" rows="5" name="proof_description" minlength="20" required placeholder="Describe additional identifying details, what was inside, a distinctive mark, or other evidence that was not publicly disclosed."></textarea>
+    <label class="form-label">Evidence reference (optional)</label>
+    <input class="form-control mb-2" name="evidence_reference" placeholder="e.g. Receipt available for in-person verification">
+    <div class="form-text mb-3">Do not enter passwords, PINs or full payment-card details. For this starter version, evidence is reviewed offline by an administrator.</div>
+    <button class="btn btn-primary">Send for admin verification</button> <a class="btn btn-outline-secondary" href="{{ url_for('dashboard') }}">Cancel</a>
+  </form>
+</div>
+{% endblock %}
