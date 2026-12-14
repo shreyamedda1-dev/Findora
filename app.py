@@ -481,4 +481,5 @@ with get_db() as db:
         db.commit()
 
 if __name__ == "__main__":
+    print("Running the backend")
     app.run(debug=True)
