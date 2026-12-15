@@ -1,0 +1,308 @@
+{% extends "base.html" %}
+
+{% block title %}Smart Matches | FINDORA{% endblock %}
+
+{% block content %}
+
+<style>
+.dashboard-page {
+    display: flex;
+    gap: 22px;
+    min-height: 750px;
+    margin: 10px 0 30px;
+}
+
+.dashboard-sidebar {
+    width: 235px;
+    flex-shrink: 0;
+    background: linear-gradient(180deg, #49358f, #302263);
+    border-radius: 20px;
+    padding: 25px 15px;
+    color: white;
+}
+
+.dashboard-brand {
+    font-size: 25px;
+    font-weight: 800;
+    padding: 5px 12px 28px;
+}
+
+.dashboard-sidebar a {
+    display: block;
+    color: #eee8ff;
+    text-decoration: none;
+    padding: 12px 14px;
+    border-radius: 11px;
+    margin-bottom: 7px;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.dashboard-sidebar a:hover,
+.dashboard-sidebar a.active {
+    background: rgba(255,255,255,.19);
+    color: white;
+}
+
+.dashboard-main {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-top {
+    background: white;
+    border-radius: 18px;
+    padding: 20px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 20px rgba(70,40,120,.06);
+}
+
+.dashboard-top h2,
+.match-card h4 {
+    color: #39266e;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.match-card {
+    background: white;
+    padding: 23px;
+    border-radius: 18px;
+    margin-top: 22px;
+    border: 1px solid #eee8fa;
+    box-shadow: 0 4px 20px rgba(70,40,120,.05);
+}
+
+.match-notice {
+    background: #f0eaff;
+    border-left: 5px solid #7752c9;
+    border-radius: 13px;
+    padding: 15px 18px;
+    margin-top: 14px;
+    color: #39266e;
+}
+
+.match-panel {
+    background: #f8f5ff;
+    border-radius: 13px;
+    padding: 17px;
+    height: 100%;
+}
+
+.match-panel h6 {
+    color: #6745a9;
+    font-weight: 800;
+}
+
+.status-badge {
+    background: #f0eaff;
+    color: #6745a9;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-block;
+}
+
+.status-badge.accepted {
+    background: #e3f5ed;
+    color: #16835c;
+}
+
+.status-badge.rejected {
+    background: #fdeaea;
+    color: #b23b3b;
+}
+
+.match-question {
+    border-top: 1px solid #eeeaf5;
+    margin-top: 18px;
+    padding-top: 18px;
+}
+
+.empty-dashboard {
+    background: #f8f5ff;
+    border-radius: 13px;
+    padding: 25px;
+    text-align: center;
+    color: #817797;
+}
+
+@media(max-width: 850px) {
+    .dashboard-page {
+        flex-direction: column;
+    }
+
+    .dashboard-sidebar {
+        width: 100%;
+    }
+
+    .dashboard-sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .dashboard-sidebar a {
+        margin: 0;
+    }
+}
+
+@media(max-width: 576px) {
+    .dashboard-top,
+    .match-card {
+        padding: 15px;
+    }
+}
+</style>
+
+<div class="dashboard-page">
+
+    <aside class="dashboard-sidebar">
+
+        <div class="dashboard-brand">
+            🔍 FINDORA
+        </div>
+
+        <nav>
+            {% if is_admin %}
+                <a href="{{ url_for('admin_dashboard') }}">🏠 Admin Panel</a>
+                <a href="{{ url_for('smart_matches.view') }}" class="active">🤝 Smart Matches</a>
+            {% else %}
+                <a href="{{ url_for('dashboard') }}">🏠 Dashboard</a>
+                <a href="{{ url_for('report_lost') }}">📦 Report Lost Item</a>
+                <a href="{{ url_for('dashboard') }}#found-items">🎒 Found Items</a>
+                <a href="{{ url_for('dashboard') }}#my-reports">📋 My Reports</a>
+                <a href="{{ url_for('smart_matches.view') }}" class="active">🤝 Smart Matches</a>
+                <a href="{{ url_for('dashboard') }}#my-claims">📝 My Claims</a>
+                <a href="{{ url_for('dashboard') }}#recent-activity">🔔 Recent Activity</a>
+            {% endif %}
+            <a href="{{ url_for('home') }}">🌐 Home Page</a>
+            <a href="{{ url_for('logout') }}">🚪 Logout</a>
+        </nav>
+
+    </aside>
+
+    <div class="dashboard-main">
+
+        <div class="dashboard-top">
+            <div>
+                <span class="eyebrow">{{ 'ADMIN REVIEW' if is_admin else 'STUDENT DASHBOARD' }}</span>
+                <h2 class="mt-2">🤝 Smart Matches</h2>
+                <p class="text-secondary mb-0">
+                    {% if is_admin %}
+                        Compare each pair and decide if it is a perfect match.
+                    {% else %}
+                        Matches verified by the FINDORA team appear here.
+                    {% endif %}
+                </p>
+            </div>
+
+            {% if is_admin %}
+                <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-primary">Back to admin</a>
+            {% else %}
+                <a href="{{ url_for('report_lost') }}" class="btn btn-primary">+ Report Lost Item</a>
+            {% endif %}
+        </div>
+
+        {% for note in notifications %}
+            <div class="match-notice">
+                <strong>🔔 {{ note.title }}</strong>
+                <div class="small">{{ note.message }}</div>
+            </div>
+        {% endfor %}
+
+        {% for match in matches %}
+            <article class="match-card">
+
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+                    <div>
+                        <h4>{{ match.lost_name }}</h4>
+                        <span class="status-badge">{{ match.label }}{% if is_admin %} · {{ match.match_score }}%{% endif %}</span>
+                    </div>
+                    <span class="status-badge {% if match.status == 'Confirmed' %}accepted{% elif match.status == 'Rejected' %}rejected{% endif %}">
+                        {{ 'Accepted' if match.status == 'Confirmed' else match.status }}
+                    </span>
+                </div>
+
+                {% if is_admin %}
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="match-panel">
+                                <h6>📦 Lost report #{{ match.lost_id }}</h6>
+                                <p class="fw-bold mb-1">{{ match.lost_name }}</p>
+                                <p class="small text-secondary mb-2">
+                                    🗂️ {{ match.lost_category }}<br>
+                                    🎨 {{ match.lost_color }} {{ match.lost_brand or '' }}<br>
+                                    📍 {{ match.lost_location }} {{ match.lost_date or '' }}
+                                </p>
+                                <p class="small mb-0">{{ match.unique_features }}</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="match-panel">
+                                <h6>🎒 Found item</h6>
+                                <p class="fw-bold mb-1">{{ match.found_name }}</p>
+                                <p class="small text-secondary mb-2">
+                                    🗂️ {{ match.found_category }}<br>
+                                    🎨 {{ match.found_color }} {{ match.found_brand or '' }}<br>
+                                    📍 {{ match.found_location }} {{ match.found_date or '' }}
+                                </p>
+                                <p class="small mb-0">{{ match.private_features }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    {% if match.status == 'Pending review' %}
+                        <div class="match-question d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <strong>Is it a perfect match?</strong>
+                            <form method="post" action="{{ url_for('smart_matches.update', match_id=match.id) }}" class="d-flex gap-2">
+                                <button class="btn btn-primary" name="status" value="Confirmed">Yes, accept</button>
+                                <button class="btn btn-outline-primary" name="status" value="Rejected">No, reject</button>
+                            </form>
+                        </div>
+                    {% endif %}
+                {% else %}
+                    <div class="match-panel mb-3">
+                        <p class="mb-1">📍 You reported it lost at {{ match.lost_location }}{% if match.lost_date %} on {{ match.lost_date }}{% endif %}.</p>
+                        <p class="small text-secondary mb-0">🔒 Found-item details stay private until your ownership is verified.</p>
+                    </div>
+
+                    {% if match.lost_status == 'Returned' %}
+                        <span class="status-badge accepted">This item has been returned to you.</span>
+                    {% elif match.claim_status in ['Pending review', 'Verified'] %}
+                        <span class="status-badge">Your claim status: {{ match.claim_status }}</span>
+                    {% else %}
+                        <a class="btn btn-sm btn-outline-primary" href="{{ url_for('submit_claim', report_id=match.lost_id) }}">Submit a claim</a>
+                    {% endif %}
+                {% endif %}
+
+            </article>
+        {% else %}
+            <div class="match-card">
+                <div class="empty-dashboard">
+                    <div style="font-size:40px;">🔍</div>
+                    {% if is_admin %}
+                        <p class="mb-0">No matches yet. New found items are checked against lost reports automatically.</p>
+                    {% else %}
+                        <p class="mb-0">No confirmed matches yet. A match appears here after our team verifies it.</p>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+
+        <div class="text-center text-secondary small mt-4 mb-3">
+            FINDORA © 2026 · Every Lost Item Has a Way Home 💜
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
