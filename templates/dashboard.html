@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block title %}My Dashboard | FINDORA{% endblock %}
@@ -214,7 +213,6 @@
 
 <div class="dashboard-page">
 
-    <!-- SIDEBAR -->
     <aside class="dashboard-sidebar">
 
         <div class="dashboard-brand">
@@ -238,7 +236,7 @@
                 📋 My Reports
             </a>
 
-            <a href="#smart-matches">
+            <a href="{{ url_for('smart_matches.view') }}">
                 🤝 Smart Matches
             </a>
 
@@ -262,10 +260,8 @@
     </aside>
 
 
-    <!-- MAIN DASHBOARD -->
     <main class="dashboard-main">
 
-        <!-- TOP HEADER -->
         <div class="dashboard-top">
 
             <div>
@@ -288,7 +284,6 @@
         </div>
 
 
-        <!-- STATISTICS -->
         <div class="row g-3">
 
             <div class="col-6 col-lg-3">
@@ -310,7 +305,7 @@
             <div class="col-6 col-lg-3">
                 <div class="dashboard-stat">
                     <div class="stat-icon">🤝</div>
-                    <div class="stat-number">—</div>
+                    <div class="stat-number">{{ matches|length }}</div>
                     <div class="stat-label">Smart Matches</div>
                 </div>
             </div>
@@ -326,7 +321,6 @@
         </div>
 
 
-        <!-- QUICK ACTIONS AND RECENT ACTIVITY -->
         <div class="row g-3">
 
             <div class="col-lg-6">
@@ -400,7 +394,6 @@
         </div>
 
 
-        <!-- MY LOST REPORTS -->
         <section class="dashboard-section" id="my-reports">
 
             <div class="d-flex justify-content-between
@@ -461,10 +454,12 @@
                                     {{ r.unique_features }}
                                 </p>
 
+                                {% if r.status != 'Returned' and r.id not in claimed_ids %}
                                 <a class="btn btn-sm btn-outline-primary"
                                    href="{{ url_for('submit_claim', report_id=r.id) }}">
                                     Submit Ownership Proof
                                 </a>
+                                {% endif %}
 
                             </div>
 
@@ -496,7 +491,6 @@
         </section>
 
 
-        <!-- FOUND ITEMS SECTION -->
         <section class="dashboard-section" id="found-items">
 
             <h4>🎒 Found Items</h4>
@@ -509,26 +503,58 @@
         </section>
 
 
-        <!-- SMART MATCHES -->
         <section class="dashboard-section" id="smart-matches">
 
-            <h4>🤝 Smart Matches</h4>
+            <div class="d-flex justify-content-between
+                        align-items-center flex-wrap gap-2 mb-3">
 
-            <div class="empty-dashboard mt-3">
-                <div style="font-size:35px;">🔎</div>
+                <h4 class="mb-0">🤝 Smart Matches</h4>
 
-                <h5 class="mt-2">Matching Centre</h5>
+                <a href="{{ url_for('smart_matches.view') }}"
+                   class="btn btn-sm btn-outline-primary">
+                    View All Matches
+                </a>
 
-                <p class="mb-0">
-                    Possible lost-and-found matches will appear here
-                    when the matching module is connected.
-                </p>
             </div>
+
+            {% for m in matches[:3] %}
+
+                <div class="activity-item d-flex justify-content-between
+                            align-items-center flex-wrap gap-2">
+
+                    <div>
+                        <strong>{{ m.lost_name }}</strong>
+
+                        <div class="text-secondary small">
+                            {{ m.label }} · {{ m.status }}
+                        </div>
+                    </div>
+
+                    {% if m.lost_status == 'Returned' %}
+                        <span class="status-badge">Returned</span>
+                    {% elif m.lost_id in claimed_ids %}
+                        <span class="status-badge">Claim submitted</span>
+                    {% else %}
+                        <a href="{{ url_for('submit_claim', report_id=m.lost_id) }}"
+                           class="btn btn-sm btn-outline-primary">
+                            Submit Ownership Proof
+                        </a>
+                    {% endif %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-dashboard">
+                    No confirmed matches yet. A match appears here
+                    after our team verifies it.
+                </div>
+
+            {% endfor %}
 
         </section>
 
 
-        <!-- MY CLAIMS -->
         <section class="dashboard-section" id="my-claims">
 
             <h4>📝 My Ownership Claims</h4>
@@ -590,7 +616,6 @@
         </section>
 
 
-        <!-- FOOTER -->
         <div class="text-center text-secondary small mt-4 mb-3">
             FINDORA © 2026 · Every Lost Item Has a Way Home 💜
         </div>

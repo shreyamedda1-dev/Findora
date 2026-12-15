@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% block title %}Admin panel | Findora{% endblock %}
 {% block content %}
-<div class="mb-4"><span class="eyebrow">RESTRICTED ACCESS</span><h2 class="fw-bold mt-2">Findora admin panel</h2><p class="text-secondary">Found-item records and ownership evidence are visible only to authorized administrators.</p></div>
-<div class="row g-3 mb-4"><div class="col-md-4"><div class="stat-card"><span>Lost reports</span><strong>{{ lost|length }}</strong></div></div><div class="col-md-4"><div class="stat-card"><span>Private found records</span><strong>{{ found|length }}</strong></div></div><div class="col-md-4"><div class="stat-card"><span>Claims to review</span><strong>{{ claims|length }}</strong></div></div></div>
+<div class="mb-4"><span class="eyebrow">RESTRICTED ACCESS</span><h2 class="fw-bold mt-2">Findora admin panel</h2><p class="text-secondary">Found-item records and ownership evidence are visible only to authorized administrators.</p><a class="btn btn-primary" href="{{ url_for('smart_matches.view') }}">Review smart matches{% if pending_matches %} ({{ pending_matches }} waiting){% endif %}</a></div>
+<div class="row g-3 mb-4"><div class="col-md-4"><div class="stat-card"><span>Lost reports</span><strong>{{ lost|length }}</strong></div></div><div class="col-md-4"><div class="stat-card"><span>Private found records</span><strong>{{ found|length }}</strong></div></div><div class="col-md-4"><div class="stat-card"><span>Claims to review</span><strong>{{ open_claims }}</strong></div></div></div>
 <div class="feature-card mb-4">
   <h4 class="fw-bold">Add a found item (admin only)</h4><p class="text-secondary small">These details are never displayed on public pages.</p>
   <form method="post" action="{{ url_for('add_found') }}" class="row g-2">
@@ -17,9 +17,9 @@
   </form>
 </div>
 <h4 class="fw-bold mt-5">Confidential found-item records</h4>
-<div class="table-responsive mb-5"><table class="table align-middle"><thead><tr><th>ID</th><th>Item</th><th>Category</th><th>Colour / brand</th><th>Location</th><th>Private features</th></tr></thead><tbody>{% for f in found %}<tr><td>{{ f.id }}</td><td>{{ f.item_name }}</td><td>{{ f.category }}</td><td>{{ f.color }} / {{ f.brand }}</td><td>{{ f.found_location }}</td><td>{{ f.private_features }}</td></tr>{% else %}<tr><td colspan="6" class="text-secondary">No found-item records yet.</td></tr>{% endfor %}</tbody></table></div>
+<div class="table-responsive mb-5"><table class="table align-middle"><thead><tr><th>ID</th><th>Item</th><th>Category</th><th>Colour / brand</th><th>Location</th><th>Private features</th><th>Status</th></tr></thead><tbody>{% for f in found %}<tr><td>{{ f.id }}</td><td>{{ f.item_name }}</td><td>{{ f.category }}</td><td>{{ f.color }} / {{ f.brand }}</td><td>{{ f.found_location }}</td><td>{{ f.private_features }}</td><td>{{ f.status }}</td></tr>{% else %}<tr><td colspan="7" class="text-secondary">No found-item records yet.</td></tr>{% endfor %}</tbody></table></div>
 <h4 class="fw-bold">Lost reports to review</h4>
-<div class="table-responsive mb-5"><table class="table align-middle"><thead><tr><th>User</th><th>Item</th><th>Category</th><th>Lost location</th><th>Unique features</th></tr></thead><tbody>{% for r in lost %}<tr><td>{{ r.reporter_name }}<br><small class="text-secondary">{{ r.reporter_email }}</small></td><td>{{ r.item_name }}</td><td>{{ r.category }}</td><td>{{ r.lost_location }}</td><td>{{ r.unique_features }}</td></tr>{% else %}<tr><td colspan="5" class="text-secondary">No lost reports yet.</td></tr>{% endfor %}</tbody></table></div>
+<div class="table-responsive mb-5"><table class="table align-middle"><thead><tr><th>User</th><th>Item</th><th>Category</th><th>Lost location</th><th>Unique features</th><th>Status</th></tr></thead><tbody>{% for r in lost %}<tr><td>{{ r.reporter_name }}<br><small class="text-secondary">{{ r.reporter_email }}</small></td><td>{{ r.item_name }}</td><td>{{ r.category }}</td><td>{{ r.lost_location }}</td><td>{{ r.unique_features }}</td><td>{{ r.status }}</td></tr>{% else %}<tr><td colspan="6" class="text-secondary">No lost reports yet.</td></tr>{% endfor %}</tbody></table></div>
 <h4 class="fw-bold">Ownership claims</h4>
 {% for c in claims %}
 <div class="feature-card mb-3">
@@ -27,11 +27,15 @@
   <p class="small text-secondary mt-2 mb-1">Claimant: {{ c.claimant_name }} ({{ c.claimant_email }})</p>
   <p><strong>Proof:</strong> {{ c.proof_description }}</p>
   <p class="small"><strong>Evidence reference:</strong> {{ c.evidence_reference or 'Not provided' }}</p>
+  {% if c.status in closed_statuses %}
+  <p class="small text-secondary mb-0">Closed. Note: {{ c.admin_notes or 'None' }}</p>
+  {% else %}
   <form method="post" action="{{ url_for('update_claim', claim_id=c.id) }}" class="row g-2">
-    <div class="col-md-4"><select class="form-select" name="status"><option>Pending review</option><option>More proof needed</option><option>Verified</option><option>Rejected</option><option>Returned</option></select></div>
-    <div class="col-md-6"><input class="form-control" name="admin_notes" placeholder="Note to claimant"></div>
+    <div class="col-md-4"><select class="form-select" name="status">{% for s in claim_statuses %}<option {% if s == c.status %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></div>
+    <div class="col-md-6"><input class="form-control" name="admin_notes" placeholder="Note to claimant" value="{{ c.admin_notes or '' }}"></div>
     <div class="col-md-2"><button class="btn btn-outline-primary w-100">Update</button></div>
   </form>
+  {% endif %}
 </div>
 {% else %}<div class="empty-state">No claims to review.</div>{% endfor %}
 {% endblock %}
